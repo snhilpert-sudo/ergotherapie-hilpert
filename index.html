@@ -209,6 +209,23 @@
     .nav-toggle { display: block; }
   }
 
+  /* ── BABYPAUSE-HINWEIS (nach Rückkehr entfernen) ─── */
+  .pause-banner {
+    background: #8A4F33; color: #FFF8F2;
+    font-size: 14.5px; line-height: 1.45;
+  }
+  .pause-banner-inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    text-align: center;
+  }
+  .pause-banner .icon { font-size: 18px; }
+  .pause-banner strong { font-weight: 700; }
+  @media (max-width: 600px) {
+    .pause-banner { font-size: 13.5px; }
+    .pause-banner-inner { padding: 9px 16px; }
+  }
+
   /* ── HERO ─────────────────────────────────────────── */
   .hero {
     position: relative;
@@ -404,6 +421,13 @@
 <body>
 
 <header class="site">
+  <!-- BABYPAUSE-HINWEIS: wird ab 1. April 2027 automatisch ausgeblendet; danach ganz entfernen -->
+  <div class="pause-banner" data-pause-bis="2027-04-01" role="status">
+    <div class="pause-banner-inner">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/></svg>
+      <span><strong>Ich bin derzeit in der Babypause.</strong> Ab April 2027 bin ich gerne wieder für Sie da.</span>
+    </div>
+  </div>
   <nav class="nav">
     <a href="#top" class="brand">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -650,6 +674,11 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Babypause-Hinweise ab dem angegebenen Datum automatisch ausblenden
+  document.querySelectorAll('[data-pause-bis]').forEach(el => {
+    if (new Date() >= new Date(el.dataset.pauseBis + 'T00:00:00')) el.remove();
+  });
 
   const navToggle = document.getElementById('nav-toggle');
   const siteHeader = document.querySelector('header.site');
